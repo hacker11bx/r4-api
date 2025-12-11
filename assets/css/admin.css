@@ -1,0 +1,136 @@
+/* File: assets/css/admin.css */
+
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background-color: #f8f9fa; 
+}
+
+body.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    border: none;
+    border-radius: 1rem;
+}
+
+.card-icon { 
+    font-size: 2.5rem; 
+    opacity: 0.5; 
+}
+
+.table-responsive { 
+    max-height: 65vh; 
+}
+
+.badge { 
+    font-size: 0.8rem; 
+    font-weight: 600;
+}
+
+.nav-link.active {
+    font-weight: 600;
+}
+/* NUEVOS ESTILOS PARA LA TABLA DE RIFAS */
+.raffle-status-draft { color: #000000; }
+.raffle-status-active { color: #198754; }
+.raffle-status-paused { color: #ffc107; }
+.raffle-status-finished { color: #dc3545; }
+
+/* Limita el tamaño de la miniatura de imagen en el modal del admin */
+.proof-thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    border: 1px solid #dee2e6;
+}
+
+/* Reduce el tamaño del ícono de PDF en el modal del admin */
+#sale-details-modal .fa-file-pdf {
+    font-size: 1.5rem; /* Ajusta este valor si lo quieres más grande o pequeño */
+}
+/* --- AÑADE ESTE CÓDIGO AL FINAL DE assets/css/admin.css --- */
+/* --- REEMPLAZA EL BLOQUE CSS ANTERIOR CON ESTE --- */
+
+/* Estilos para la cuadrícula de asignación DENTRO del modal */
+#assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr)); /* Hacemos los números un poco más pequeños */
+    gap: 8px;
+    max-height: 55vh; /* Un poco más de altura */
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}
+
+/* Estilo base para cada número en la cuadrícula */
+#assignment-grid .number-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    border: 1px solid #dee2e6; /* Borde por defecto para todos */
+    user-select: none;
+    background-color: #fff; /* Fondo blanco por defecto */
+    color: #212529;
+}
+
+/* --- REGLAS DE COLORES CORREGIDAS Y CON PRIORIDAD --- */
+
+/* 1. Estado base: Disponible */
+#assignment-grid .number-box.available:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+}
+
+/* 2. Estado base: Asignado a este vendedor (Azul Oscuro) */
+#assignment-grid .number-box.assigned-current {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0a58ca;
+}
+#assignment-grid .number-box.assigned-current:hover {
+    background-color: #0b5ed7; /* Un poco más oscuro al pasar el ratón */
+}
+
+/* 3. Estados no interactivos (Gris y Rojo) */
+#assignment-grid .number-box.assigned-other,
+#assignment-grid .number-box.sold {
+    cursor: not-allowed;
+    color: white;
+}
+
+/* Asignado a OTRO vendedor (Gris) */
+#assignment-grid .number-box.assigned-other {
+    background-color: #6c757d;
+    border-color: #5c636a;
+    opacity: 0.8;
+}
+
+/* Vendido o Bloqueado por Admin (Rojo) */
+#assignment-grid .number-box.sold {
+    background-color: #dc3545;
+    border-color: #b02a37;
+    opacity: 0.8;
+}
+
+/* 4. Estado de Selección (Cian) - LA MÁS IMPORTANTE */
+/* Esta regla se aplica SOBRE los otros estados y solo añade el borde/sombra */
+#assignment-grid .number-box.selected {
+    /* Usamos box-shadow en lugar de background-color para no pisar el color base */
+    box-shadow: 0 0 0 3px #0dcaf0; /* Resalte cian */
+    border-color: #0dcaf0;
+    transform: scale(1.05);
+}

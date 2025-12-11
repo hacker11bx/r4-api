@@ -1,0 +1,325 @@
+/* File: assets/css/style.css */
+
+/* --- Estilos Generales --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+.main-container {
+    padding-bottom: 24px;
+}
+
+.main-title {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* --- Contenedor de Controles --- */
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: static;
+    top: 10px;
+    z-index: 1020;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid #dee2e6;
+}
+
+.progress-container { flex-grow: 1; }
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* --- Cuadrícula de Números --- */
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 50px;
+}
+.spinner-container {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.number-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid transparent;
+    user-select: none;
+}
+.number-box.available {
+    background-color: #e5d395;
+    color: #3d3316;
+    border-color: #9a8f8f;
+}
+.number-box.available:hover {
+    background-color: #d4edda;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.number-box.selected {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(194, 134, 10, 0.4);
+    border-color: var(--primary-dark);
+}
+.number-box.reserved, .number-box.sold {
+    background-color: #e9ecef;
+    color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* --- CAMBIO: Paginación por Rangos Deslizable --- */
+.range-pagination-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.range-pagination {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+.range-pagination::-webkit-scrollbar {
+    display: none;
+}
+
+.range-btn {
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.range-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.scroll-btn.left {
+    left: -20px;
+}
+.scroll-btn.right {
+    right: -20px;
+}
+.range-pagination-container::before,
+.range-pagination-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 20px;
+    z-index: 1;
+    pointer-events: none;
+}
+.range-pagination-container::before {
+    left: 0;
+    background: linear-gradient(to right, #f0f2f5, transparent);
+}
+.range-pagination-container::after {
+    right: 0;
+    background: linear-gradient(to left, #f0f2f5, transparent);
+}
+
+
+/* --- Paginación Detallada --- */
+.pagination .page-link {
+    border-radius: 50% !important;
+    margin: 0 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pagination .page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* --- Modales y Toast --- */
+.modal-content { border-radius: 12px; border: none; }
+.toast { background-color: #ffffff; }
+.toast.success { border-left: 5px solid #28a745; }
+.toast.error { border-left: 5px solid #dc3545; }
+.toast.info { border-left: 5px solid #0dcaf0; }
+.search-result-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+}
+
+#checkTicketsModal .number-grid {
+    min-height: unset;
+}
+#checkTicketsModal form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+/* --- INICIO: Mejora de Scroll para Cuadrícula de Números en Móvil --- */
+/* --- CÓDIGO ACTUALIZADO (PARA TODAS LAS PANTALLAS) --- */
+#number-grid {
+    /* Define una altura máxima (70% de la altura de la ventana). Ajústalo si lo necesitas. */
+    max-height: 70vh; 
+
+    /* Muestra la barra de scroll vertical solo si el contenido se desborda. */
+    overflow-y: auto; 
+
+    /* Pequeño espacio a la derecha para que la barra de scroll no tape los números. */
+    padding-right: 10px; 
+}
+/* --- FIN: Mejora de Scroll --- */
+.navbar-brand img {
+    height: 80px;
+    width: auto;
+}
+
+/* --- Aumentar texto de la barra de progreso --- */
+.progress-container .d-flex span,
+#progress-text {
+    font-size: 1rem;
+}
+
+/* --- Aumentar tamaño de texto del botón de azar --- */
+#random-choice-btn {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* --- Estilo para el texto de marketing debajo del botón --- */
+.raffle-tagline {
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+/* --- Estilos para Iconos de Redes Sociales --- */
+.social-icon {
+    font-size: 2.5rem; /* Tamaño de los íconos */
+    color: var(--primary-color); /* Usa el color dorado principal */
+    margin: 0 1rem; /* Espacio entre cada ícono */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--primary-dark); /* Se oscurece un poco al pasar el mouse */
+    transform: scale(1.1); /* Efecto de crecimiento sutil */
+}
+   .payment-icon {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        padding: 5px;
+        max-width: 80px; /* Ajusta el tamaño del icono */
+    }
+    .payment-icon:hover {
+        transform: scale(1.1);
+    }
+    .payment-icon.active {
+        border-color: #e31818;
+        box-shadow: 0 0 10px rgba(13, 110, 253, 0.5);
+    }
+    /* === INICIO: NUEVO ESTILO PARA ETIQUETAS DORADAS === */
+.highlight-label {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    display: inline-block; /* Asegura que el fondo solo rodee el texto */
+    margin-bottom: 0.5rem;
+}
+/* === FIN: NUEVO ESTILO PARA ETIQUETAS DORADAS === */
+/* --- Estilos para la Nueva Paginación Compacta --- */
+#new-pagination-container {
+    padding: 1rem 0;
+}
+
+.pagination-info {
+    font-size: 1rem;
+    padding: 0 0.5rem;
+    min-width: 90px; /* Espacio para "Pag: XXX/XXX" */
+    text-align: center;
+}
+
+.btn-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    border: none;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    box-shadow: var(--box-shadow-md);
+    transition: var(--transition);
+}
+
+.btn-circle:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-lg);
+}
+
+.btn-circle:disabled {
+    background: #e9ecef;
+    color: #6c757d;
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}

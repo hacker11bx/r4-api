@@ -1,0 +1,5 @@
+[02-Nov-2025 14:23:20 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Too many connections in /home/sergiorifass/public_html/admin/buscador.php:5
+Stack trace:
+#0 /home/sergiorifass/public_html/admin/buscador.php(5): mysqli->__construct()
+#1 {main}
+  thrown in /home/sergiorifass/public_html/admin/buscador.php on line 5
